@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card profile-head">
+  <div class="avatar">{{ user['name'][:1] }}</div>
+  <div>
+    <div class="profile-name">{{ user['name'] }}</div>
+    <div class="muted">{{ user['mobile'] }}</div>
+    {% if user['is_admin'] %}<span class="badge">অ্যাডমিন</span>{% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>একাউন্ট তথ্য</h3>
+  <table class="table">
+    <tr><td>ব্যালেন্স</td><td><b>৳{{ '%.2f'|format(user['balance']) }}</b></td></tr>
+    <tr><td>মোট আয়</td><td>৳{{ '%.2f'|format(user['total_earned']) }}</td></tr>
+    <tr><td>রেফারেল কোড</td><td><code>{{ user['referral_code'] }}</code></td></tr>
+    <tr><td>রেফার সংখ্যা</td><td>{{ referral_count }}</td></tr>
+    <tr><td>যোগদান</td><td>{{ user['created_at'][:10] }}</td></tr>
+  </table>
+  {% if user['is_admin'] %}
+  <a class="btn btn-primary btn-block" href="{{ url_for('admin_dashboard') }}">অ্যাডমিন প্যানেল</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>পাসওয়ার্ড বদলান</h3>
+  <form method="post" action="{{ url_for('change_password') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="password" name="old_password" placeholder="পুরোনো পাসওয়ার্ড" required>
+    <input type="password" name="new_password" placeholder="নতুন পাসওয়ার্ড" minlength="5" required>
+    <button class="btn btn-primary btn-block" type="submit">পাসওয়ার্ড বদলান</button>
+  </form>
+</div>
+
+<a class="btn btn-outline btn-block" href="{{ url_for('logout') }}">লগআউট</a>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero card">
+  <div class="hero-label">আপনার ব্যালেন্স</div>
+  <div class="hero-amount">৳{{ '%.2f'|format(user['balance']) }}</div>
+</div>
+
+<div class="wallet-grid">
+  <div class="card">
+    <h3>💵 ডিপোজিট (Deposition)</h3>
+    <p class="muted">সর্বনিম্ন ৳{{ min_deposit }}। নিচের নম্বরে টাকা পাঠিয়ে ট্রানজেকশন আইডি জমা দিন।</p>
+    <ul class="pay-numbers">
+      <li>বিকাশ: <b>{{ bkash }}</b></li>
+      <li>নগদ: <b>{{ nagad }}</b></li>
+      <li>রকেট: <b>{{ rocket }}</b></li>
+    </ul>
+    <form method="post" action="{{ url_for('deposit') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input type="number" name="amount" min="{{ min_deposit }}" step="1" placeholder="পরিমাণ (৳)" required>
+      <select name="method" required>
+        <option value="">মেথড বাছুন</option>
+        <option value="bkash">বিকাশ</option>
+        <option value="nagad">নগদ</option>
+        <option value="rocket">রকেট</option>
+      </select>
+      <input type="text" name="txid" placeholder="Transaction ID" required>
+      <button class="btn btn-primary btn-block" type="submit">রিকোয়েস্ট পাঠান</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>🏧 উইথড্র (Withdraw)</h3>
+    <p class="muted">সর্বনিম্ন ৳{{ min_withdraw }}। টাকা পৌঁছাতে ২৪-৪৮ ঘণ্টা লাগতে পারে।</p>
+    <form method="post" action="{{ url_for('withdraw') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input type="number" name="amount" min="{{ min_withdraw }}" step="1" placeholder="পরিমাণ (৳)" required>
+      <select name="method" required>
+        <option value="">মেথড বাছুন</option>
+        <option value="bkash">বিকাশ</option>
+        <option value="nagad">নগদ</option>
+        <option value="rocket">রকেট</option>
+      </select>
+      <input type="tel" name="account" placeholder="আপনার একাউন্ট নম্বর" required>
+      <button class="btn btn-primary btn-block" type="submit">উইথড্র রিকোয়েস্ট</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h3>আমার রিকোয়েস্ট</h3>
+  <table class="table">
+    <tr><th>ধরন</th><th>৳</th><th>মেথড</th><th>স্ট্যাটাস</th></tr>
+    {% for r in reqs %}
+    <tr>
+      <td>{{ 'ডিপোজিট' if r['type']=='deposit' else 'উইথড্র' }}</td>
+      <td>{{ '%.2f'|format(r['amount']) }}</td>
+      <td>{{ r['method'] }}</td>
+      <td><span class="badge st-{{ r['status'] }}">{{ {'pending':'পেন্ডিং','approved':'অনুমোদিত','rejected':'বাতিল'}[r['status']] }}</span></td>
+    </tr>
+    {% else %}<tr><td colspan="4" class="muted">কোনো রিকোয়েস্ট নেই।</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h3>লেনদেন হিস্ট্রি</h3>
+  <table class="table">
+    <tr><th>ধরন</th><th>৳</th><th>নোট</th><th>সময়</th></tr>
+    {% for t in txs %}
+    <tr>
+      <td>{{ {'task':'টাস্ক','bonus':'বোনাস','deposit':'ডিপোজিট','withdraw':'উইথড্র','adjust':'অ্যাডজাস্ট'}[t['type']] }}</td>
+      <td class="{{ 'green' if t['amount']>=0 else 'red' }}">{{ '%+.2f'|format(t['amount']) }}</td>
+      <td>{{ t['note'] }}</td>
+      <td class="muted">{{ t['created_at'][:16] }}</td>
+    </tr>
+    {% else %}<tr><td colspan="4" class="muted">কোনো লেনদেন নেই।</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>{{ site_name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% block topbar %}
+<div class="topbar">
+  <div class="logo">{{ site_name }} <span class="arrow">↗</span></div>
+  <a class="bell" href="{{ url_for('home') }}" title="Notification">🔔</a>
+</div>
+{% endblock %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flashes">
+    {% for cat, msg in messages %}
+    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main class="page">
+{% block content %}{% endblock %}
+</main>
+
+<nav class="bottomnav">
+  <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">🏠<span>হোম</span></a>
+  <a href="{{ url_for('network') }}" class="{% if request.path == '/network' %}active{% endif %}">👥<span>নেটওয়ার্ক</span></a>
+  <a href="{{ url_for('wallet') }}" class="fab-link {% if request.path == '/wallet' %}active{% endif %}"><span class="fab">💰</span><span>ওয়ালেট</span></a>
+  <a href="{{ url_for('leaderboard') }}" class="{% if request.path == '/leaderboard' %}active{% endif %}">🏆<span>লিডারবোর্ড</span></a>
+  <a href="{{ url_for('profile') }}" class="{% if request.path == '/profile' %}active{% endif %}">👤<span>প্রোফাইল</span></a>
+</nav>
+</body>
+</html>

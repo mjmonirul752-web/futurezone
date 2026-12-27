@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero card">
+  <div class="hero-label">আমার রেফারেল</div>
+  <div class="hero-amount">👥 {{ referral_count }} জন</div>
+  <p class="hero-sub">প্রতি রেফারে ৳{{ bonus }} বোনাস!</p>
+</div>
+
+<div class="card">
+  <h3>আপনার রেফারেল কোড</h3>
+  <div class="ref-box">
+    <code id="refcode">{{ user['referral_code'] }}</code>
+    <button class="btn btn-primary" onclick="copyRef()">কপি করুন</button>
+  </div>
+  <p class="muted">বন্ধুদের রেজিস্টার করার সময় এই কোডটি দিন — তারা রেজিস্টার করলেই আপনার ব্যালেন্সে ৳{{ bonus }} যোগ হবে।</p>
+</div>
+
+<div class="card">
+  <h3>আমার টিম</h3>
+  <table class="table">
+    <tr><th>নাম</th><th>যোগ দিয়েছে</th></tr>
+    {% for m in team %}
+    <tr><td>{{ m['name'] }}</td><td class="muted">{{ m['created_at'][:10] }}</td></tr>
+    {% else %}<tr><td colspan="2" class="muted">এখনো কেউ যোগ দেয়নি। কোড শেয়ার করুন!</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<script>
+function copyRef(){
+  navigator.clipboard.writeText(document.getElementById('refcode').textContent);
+  alert('কোড কপি হয়েছে!');
+}
+</script>
+{% endblock %}

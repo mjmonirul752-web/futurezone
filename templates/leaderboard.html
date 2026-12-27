@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">🏆 লিডারবোর্ড</h2>
+<div class="card">
+  <table class="table">
+    <tr><th>#</th><th>নাম</th><th>মোট আয়</th></tr>
+    {% for u in top %}
+    <tr class="{% if loop.first %}gold{% endif %}">
+      <td>{{ loop.index }}</td>
+      <td>{{ u['name'] }}</td>
+      <td><b>৳{{ '%.2f'|format(u['total_earned']) }}</b></td>
+    </tr>
+    {% else %}<tr><td colspan="3" class="muted">এখনো কেউ নেই।</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<p class="muted center">টাস্ক ও রেফারেল করে আয় বাড়ান, নিজের নাম উপরে তুলুন!</p>
+{% endblock %}

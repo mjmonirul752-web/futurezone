@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block topbar %}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">{{ site_name }} <span class="arrow">↗</span></div>
+    <h2>নতুন একাউন্ট খুলুন</h2>
+    <form method="post">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>নাম</label>
+      <input type="text" name="name" placeholder="আপনার নাম" required>
+      <label>মোবাইল নম্বর</label>
+      <input type="tel" name="mobile" placeholder="01XXXXXXXXX" required>
+      <label>পাসওয়ার্ড</label>
+      <input type="password" name="password" placeholder="কমপক্ষে ৫ অক্ষর" required minlength="5">
+      <label>রেফারেল কোড (অপশনাল)</label>
+      <input type="text" name="referral_code" placeholder="FZ-XXXXXX">
+      <button class="btn btn-primary btn-block" type="submit">রেজিস্টার</button>
+    </form>
+    <p class="auth-alt">একাউন্ট আছে? <a href="{{ url_for('login') }}">লগইন করুন</a></p>
+  </div>
+</div>
+{% endblock %}
